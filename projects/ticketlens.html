@@ -9,8 +9,8 @@
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
     } catch {}
   </script>
-  <title>TicketLens - Automated AI Ticket Triage | Tara Kalva</title>
-  <meta name="description" content="Project explanation and architecture case study for TicketLens: an AI-powered support ticket triage, human-in-the-loop review, and proactive trend forecasting platform.">
+  <title>TicketLens - Intelligent Ticket Triage &amp; Pattern Detection | Tara Kalva</title>
+  <meta name="description" content="TicketLens is an AI-powered SaaS support ticket triage, confidence-gated human verification, proactive surge detection, and predictive incident forecasting platform.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
     <div class="ambient-orb ambient-orb--3"></div>
   </div>
 
-  <div class="case-page">
+  <div class="case-page case-page--wide" id="top">
     <header class="case-topbar">
       <a href="../index.html#projects" class="back-link">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -53,166 +53,487 @@
       </button>
     </header>
 
+    <!-- Section Navigation Bar -->
+    <nav class="glass-card case-subnav" aria-label="TicketLens sections">
+      <a href="#problem">Problem</a>
+      <a href="#impact">Impact</a>
+      <a href="#dataset-solution">Dataset &amp; Solution</a>
+      <a href="#model-design">Model Design</a>
+      <a href="#system-architecture">Architecture</a>
+      <a href="#evaluations">Evaluations</a>
+      <a href="#whats-next">What's Next</a>
+      <a class="subnav-live" href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">Live App &#8599;</a>
+    </nav>
+
     <main id="main-content" tabindex="-1">
-      <!-- Project Hero & Direct Links to Live Deployment + GitHub -->
-      <article class="glass-card case-hero">
-        <div class="project-meta-row">
-          <span class="project-badge">Case Study</span>
-          <span class="project-badge">AI Operations &amp; Triage</span>
-          <span class="project-badge">Full-Stack Application</span>
+      <!-- Baby Pink Glass Banner matching reference layout -->
+      <section class="glass-card tl-banner" aria-label="TicketLens banner">
+        <svg class="tl-banner-motif" viewBox="0 0 960 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="60" y="30" width="90" height="60" rx="12" fill="none" stroke="currentColor" stroke-width="5" />
+          <circle cx="430" cy="52" r="42" fill="none" stroke="currentColor" stroke-width="5" />
+          <path d="M430 28v48M406 52h48" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          <rect x="810" y="135" width="95" height="50" rx="25" transform="rotate(-24 857 160)" fill="none" stroke="currentColor" stroke-width="5" />
+        </svg>
+
+        <div class="tl-banner-copy">
+          <p class="tl-banner-name">TicketLens</p>
+          <p class="tl-banner-tagline">Confidence-gated AI ticket triage &amp; incident surveillance</p>
         </div>
 
-        <h1 class="case-title" style="view-transition-name: title-ticketlens;">
-          TicketLens - Automated AI Ticket Triage &amp; Pattern Detection
-        </h1>
+        <svg class="tl-mascot" viewBox="0 0 220 220" role="img" aria-label="TicketLens AI Lens Emblem">
+          <circle cx="110" cy="110" r="88" fill="#f48fb8" stroke="#6f2247" stroke-width="7" />
+          <circle cx="110" cy="110" r="64" fill="#ffeaf3" stroke="#6f2247" stroke-width="6" />
+          <circle cx="90" cy="100" r="10" fill="#6f2247" />
+          <circle cx="130" cy="100" r="10" fill="#6f2247" />
+          <circle cx="93" cy="96" r="3" fill="#ffffff" />
+          <circle cx="133" cy="96" r="3" fill="#ffffff" />
+          <path d="M92 124 Q110 138 128 124" fill="none" stroke="#6f2247" stroke-width="6" stroke-linecap="round" />
+          <path d="M168 168 L202 202" stroke="#6f2247" stroke-width="14" stroke-linecap="round" />
+          <path d="M168 168 L202 202" stroke="#c2447c" stroke-width="7" stroke-linecap="round" />
+          <circle cx="110" cy="14" r="9" fill="#f48fb8" stroke="#6f2247" stroke-width="4" />
+          <line x1="110" y1="22" x2="110" y2="28" stroke="#6f2247" stroke-width="4" />
+        </svg>
+      </section>
 
-        <p class="case-subtitle">
-          An end-to-end SaaS support triage system that classifies and routes incoming tickets with LLMs and rule-based fallbacks, escalates low-confidence predictions to a human review queue, flags surging incident categories, and forecasts the next probable support ticket.
-        </p>
+      <div class="case-grid">
+        <div class="case-main">
+          <!-- Main Title & Metadata Card -->
+          <article class="glass-card case-hero">
+            <div>
+              <p class="case-kicker">Intelligent Support Operations Platform</p>
+              <h1 class="case-title" style="view-transition-name: title-ticketlens;">
+                TicketLens: Intelligent Ticket Triage and Pattern Detection
+              </h1>
+            </div>
 
-        <div class="case-actions">
-          <a href="https://ticket-lens.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <span>Launch Live App</span>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 17 17 7M7 7h10v10"/>
+            <p class="case-meta-line">
+              <strong>Author:</strong>
+              <a href="https://github.com/TaraKalva" target="_blank" rel="noopener noreferrer">Tara Kalva</a>
+              &nbsp;&bull;&nbsp;
+              <strong>Live App:</strong>
+              <a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">ticket-lens.onrender.com</a>
+              &nbsp;&bull;&nbsp;
+              <strong>Source:</strong>
+              <a href="https://github.com/TaraKalva/TicketTriage" target="_blank" rel="noopener noreferrer">github.com/TaraKalva/TicketTriage</a>
+            </p>
+
+            <div class="case-actions">
+              <a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <span>Launch Live App</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </a>
+              <a href="https://github.com/TaraKalva/TicketTriage" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                <span>View Source on GitHub</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+
+            <dl class="case-meta-bar">
+              <div class="case-meta-item">
+                <dt>Total Tickets</dt>
+                <dd>101,460 Indexed</dd>
+              </div>
+              <div class="case-meta-item">
+                <dt>Gemini Accuracy</dt>
+                <dd>93.1% (N = 160)</dd>
+              </div>
+              <div class="case-meta-item">
+                <dt>Auto-Dispatch</dt>
+                <dd>98.2% at &ge;0.70</dd>
+              </div>
+              <div class="case-meta-item">
+                <dt>Surge Cron</dt>
+                <dd>Every 15 Minutes</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Problem -->
+          <section id="problem" class="glass-card case-section reveal-on-scroll">
+            <h2>Problem</h2>
+            <p>
+              SaaS support teams receive thousands of heterogeneous tickets every week - ranging from urgent production
+              failures (<em>"HTTP 401 invalid session credential token"</em>, <em>"iOS 18 startup crash"</em>) to vague
+              one-liners like <em>"the thing is not working today."</em> Manual triage slows engineering response,
+              unguarded automation misroutes ambiguous tickets, and recurring regressions often escalate before teams
+              spot the volume spike.
+            </p>
+            <p>
+              <strong>TicketLens</strong> solves this with a confidence-gated AI triage pipeline: high-certainty tickets
+              auto-dispatch immediately, ambiguous tickets pause in a <strong>Human Review Queue</strong>, and background
+              surveillance surfaces emerging category surges and forecasts the next likely incident.
+            </p>
+          </section>
+
+          <!-- Impact -->
+          <section id="impact" class="glass-card case-section reveal-on-scroll">
+            <h2>Impact</h2>
+            <ul>
+              <li><strong>Safety via Confidence Gating:</strong> Routes <code>&ge;0.70</code> certainty tickets automatically (<strong>98.2%</strong> accuracy on Gemini auto-dispatches) while holding ambiguous tickets for human review.</li>
+              <li><strong>Scale &amp; Speed:</strong> Indexes, filters, and paginates <strong>101,460</strong> historical and live tickets in SQLite WAL mode with full resolution-time telemetry.</li>
+              <li><strong>Proactive Surveillance:</strong> Flags categories surging <code>&ge;25%</code> every 15 minutes with suggested engineering actions and evidence-grounded next-ticket forecasts.</li>
+              <li><strong>Provider Resilience:</strong> Supports Google Gemini and OpenAI, with a built-in deterministic rule fallback for zero-key offline operation.</li>
+              <li><strong>Auditability:</strong> Logs every AI suggestion, human override, resolution, and reopen event in a per-ticket JSON <code>auditTrail</code>.</li>
+            </ul>
+          </section>
+
+          <!-- Dataset and Our Solution -->
+          <section id="dataset-solution" class="glass-card case-section reveal-on-scroll">
+            <h2>Dataset and Our Solution</h2>
+            <p>
+              TicketLens pairs <strong>100,000</strong> historical SaaS incidents from the Kaggle
+              <strong>Synthetic IT Support Tickets</strong> dataset (<code>ahsanneural/synthetic-it-support-tickets</code>)
+              with <strong>1,460</strong> live-triaged tickets (<code>101,460</code> total), unified under one taxonomy:
+            </p>
+            <ul>
+              <li><strong>8 Categories:</strong> <code>Account Access</code>, <code>Bug</code>, <code>Performance</code>, <code>Billing Problem</code>, <code>Security Concern</code>, <code>Feature Request</code>, <code>How-To Question</code>, <code>Other</code>.</li>
+              <li><strong>4 Severities:</strong> <code>Low</code>, <code>Medium</code>, <code>High</code>, <code>Critical</code>.</li>
+              <li><strong>8 Teams:</strong> <code>Identity &amp; Access</code>, <code>Platform/API</code>, <code>Mobile App</code>, <code>Billing</code>, <code>Data</code>, <code>Analytics</code>, <code>Notifications</code>, <code>Product</code>.</li>
+            </ul>
+            <p>
+              Primary LLM inference (<code>Gemini</code> / <code>OpenAI</code>) interprets natural-language descriptions plus
+              optional technical context, backed by a deterministic rule engine and a <strong>0.70 confidence threshold</strong>
+              so uncertain tickets are verified by humans before dispatch.
+            </p>
+          </section>
+
+          <!-- Model Design & How It Works -->
+          <section id="model-design" class="glass-card case-section reveal-on-scroll">
+            <h2>Model Design &amp; How It Works</h2>
+            <ol>
+              <li><strong>Intake &amp; Context (<code>/submit</code>):</strong> Captures issue text alongside optional system, environment, error logs, and reproduction steps.</li>
+              <li><strong>AI Triage &amp; Confidence Gate:</strong> Returns category, severity, team, confidence (<code>0-1</code>), and rationale; tickets scoring <code>&lt;0.70</code> enter <code>/review</code> instead of auto-routing.</li>
+              <li><strong>Human Verification &amp; Lifecycle (<code>/review</code>, <code>/tickets</code>):</strong> Reviewers confirm or adjust routing with audit logging; agents track Resolve/Reopen resolution times.</li>
+              <li><strong>Surveillance &amp; Forecast (<code>/</code>):</strong> A 15-minute <code>node-cron</code> job detects <code>&ge;25%</code> category surges and grounds AI next-ticket forecasts in recent trend velocity and real tickets.</li>
+            </ol>
+
+            <figure class="figure-card">
+              <svg viewBox="0 0 880 340" role="img" aria-label="TicketLens Triage and Surveillance Orchestration Diagram">
+                <rect width="880" height="340" rx="12" fill="var(--bg-elevated)" />
+                <rect x="40" y="14" width="800" height="44" rx="8" fill="var(--accent)" />
+                <text x="440" y="42" text-anchor="middle" fill="var(--accent-ink)" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700">
+                  TicketLens Triage &amp; Surveillance Pipeline
+                </text>
+
+                <circle cx="95" cy="145" r="24" fill="var(--glass-strong)" stroke="var(--accent)" stroke-width="2.5" />
+                <circle cx="95" cy="138" r="7" fill="var(--accent)" />
+                <path d="M81 160c3-9 25-9 28 0" fill="var(--accent)" />
+                <text x="95" y="186" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Ticket Intake</text>
+                <text x="95" y="201" text-anchor="middle" fill="var(--muted)" font-size="11">(/submit)</text>
+
+                <line x1="125" y1="145" x2="188" y2="145" stroke="var(--muted)" stroke-width="2" />
+                <polygon points="188,140 198,145 188,150" fill="var(--muted)" />
+                <text x="160" y="128" text-anchor="middle" fill="var(--muted)" font-size="10.5">Text +</text>
+                <text x="160" y="140" text-anchor="middle" fill="var(--muted)" font-size="10.5">Tech Context</text>
+
+                <rect x="202" y="112" width="142" height="66" rx="10" fill="color-mix(in oklab, var(--accent) 16%, var(--bg-elevated))" stroke="var(--accent)" stroke-width="2" />
+                <text x="273" y="138" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">AI Triage Engine</text>
+                <text x="273" y="154" text-anchor="middle" fill="var(--text)" font-size="10.5">Gemini / OpenAI</text>
+                <text x="273" y="168" text-anchor="middle" fill="var(--muted)" font-size="10">+ Rule Fallback</text>
+
+                <line x1="344" y1="145" x2="404" y2="145" stroke="var(--muted)" stroke-width="2" />
+                <polygon points="404,140 414,145 404,150" fill="var(--muted)" />
+                <text x="378" y="135" text-anchor="middle" fill="var(--muted)" font-size="10.5">Confidence</text>
+
+                <rect x="418" y="112" width="132" height="66" rx="10" fill="color-mix(in oklab, var(--accent-2) 22%, var(--bg-elevated))" stroke="var(--accent-3)" stroke-width="2" />
+                <text x="484" y="138" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Confidence Gate</text>
+                <text x="484" y="155" text-anchor="middle" fill="var(--text)" font-size="10.5">&tau; = 0.70</text>
+                <text x="484" y="169" text-anchor="middle" fill="var(--muted)" font-size="10">(70% Threshold)</text>
+
+                <path d="M550 130 L608 98" fill="none" stroke="var(--accent)" stroke-width="2" />
+                <polygon points="604,94 615,94 609,103" fill="var(--accent)" />
+                <rect x="618" y="70" width="222" height="46" rx="8" fill="color-mix(in oklab, var(--accent) 14%, var(--bg-elevated))" stroke="var(--accent)" stroke-width="1.8" />
+                <text x="729" y="90" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">c &ge; 0.70 Auto-Dispatch</text>
+                <text x="729" y="106" text-anchor="middle" fill="var(--muted)" font-size="10.5">Direct to 1 of 8 Teams</text>
+
+                <path d="M550 160 L608 192" fill="none" stroke="var(--accent-3)" stroke-width="2" />
+                <polygon points="609,187 615,196 604,196" fill="var(--accent-3)" />
+                <rect x="618" y="172" width="222" height="46" rx="8" fill="color-mix(in oklab, var(--accent-3) 16%, var(--bg-elevated))" stroke="var(--accent-3)" stroke-width="1.8" />
+                <text x="729" y="192" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">c &lt; 0.70 Human Review</text>
+                <text x="729" y="208" text-anchor="middle" fill="var(--muted)" font-size="10.5">Verified &amp; Overridden in /review</text>
+
+                <line x1="729" y1="218" x2="729" y2="250" stroke="var(--muted)" stroke-width="2" />
+                <polygon points="724,250 729,260 734,250" fill="var(--muted)" />
+
+                <rect x="440" y="262" width="400" height="58" rx="8" fill="color-mix(in oklab, var(--accent) 8%, var(--bg-elevated))" stroke="var(--border-strong)" stroke-width="1.8" />
+                <text x="640" y="286" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">
+                  SQLite (WAL): tickets &bull; risk_scores &bull; predictions
+                </text>
+                <text x="640" y="305" text-anchor="middle" fill="var(--muted)" font-size="11">
+                  101,460 records + auditTrail &bull; 15-min node-cron job
+                </text>
+
+                <line x1="440" y1="291" x2="368" y2="291" stroke="var(--muted)" stroke-width="2" />
+                <polygon points="368,286 358,291 368,296" fill="var(--muted)" />
+
+                <rect x="40" y="262" width="314" height="58" rx="8" fill="color-mix(in oklab, var(--accent) 12%, var(--bg-elevated))" stroke="var(--accent)" stroke-width="1.8" />
+                <text x="197" y="286" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">
+                  Operational Dashboard (/)
+                </text>
+                <text x="197" y="305" text-anchor="middle" fill="var(--muted)" font-size="11">
+                  &ge;25% Surge Alerts &bull; AI Forecast &bull; Telemetry
+                </text>
+              </svg>
+              <figcaption class="figure-caption">
+                End-to-end execution flow from confidence-gated classification to scheduled surge surveillance.
+              </figcaption>
+            </figure>
+
+            <div class="views-grid">
+              <section class="view-card">
+                <h3>Operational Dashboard <code>/</code></h3>
+                <p>Live KPIs, <code>&ge;25%</code> category surge cards with action playbooks, AI next-ticket forecast, and Chart.js telemetry.</p>
+              </section>
+              <section class="view-card">
+                <h3>Submit Ticket <code>/submit</code></h3>
+                <p>Quick test scenarios, plain-language intake, optional technical context, and instant triage breakdown.</p>
+              </section>
+              <section class="view-card">
+                <h3>Review Queue <code>/review</code></h3>
+                <p>Human verification checkpoint for <code>&lt;0.70</code> tickets with sorting, AI rationale, and team routing controls.</p>
+              </section>
+              <section class="view-card">
+                <h3>All Tickets <code>/tickets</code></h3>
+                <p>Paginated search across 101,460 records with multi-filter controls, audit trail modal, and Resolve/Reopen actions.</p>
+              </section>
+            </div>
+          </section>
+
+          <!-- System Architecture -->
+          <section id="system-architecture" class="glass-card case-section reveal-on-scroll">
+            <h2>System Architecture</h2>
+            <ul>
+              <li><strong>Frontend Layer:</strong> React 19, Vite 8, Tailwind CSS v4, React Router v7, Chart.js (<code>react-chartjs-2</code>), and Axios.</li>
+              <li><strong>Backend &amp; AI Layer:</strong> Node.js, Express 4, Google Gemini (<code>@google/genai</code>), OpenAI (<code>gpt-4o-mini</code>), deterministic rule fallback, and <code>node-cron</code>.</li>
+              <li><strong>Data &amp; Deployment Layer:</strong> SQLite (<code>better-sqlite3</code> WAL mode with 11 indexes), Kaggle CSV auto-seeding, and unified Render hosting (<code>render.yaml</code>).</li>
+            </ul>
+          </section>
+
+          <!-- Evaluations -->
+          <section id="evaluations" class="glass-card case-section reveal-on-scroll">
+            <h2>Evaluations</h2>
+            <p>
+              We evaluated TicketLens across a stratified benchmark of <strong>N = 160</strong> ground-truth tickets
+              (20 per category from <code>synthetic_it_support_tickets.csv</code>, text-only input), comparing the
+              deterministic rule fallback against the primary <strong>Gemini</strong> classifier (<code>gemini-3.6-flash</code>)
+              and measuring the precision lift of the <code>0.70</code> confidence gate.
+            </p>
+
+            <div class="callout-grid">
+              <div class="stat-card">
+                <span class="stat-label">Rule Fallback Baseline</span>
+                <span class="stat-value">59.4%</span>
+                <span class="stat-note">Overall accuracy on deterministic rules alone.</span>
+              </div>
+              <div class="stat-card highlight">
+                <span class="stat-label">Gemini LLM (N = 160)</span>
+                <span class="stat-value">93.1%</span>
+                <span class="stat-note"><strong>+33.7 pts</strong> over rules (149 / 160 correct).</span>
+              </div>
+              <div class="stat-card highlight">
+                <span class="stat-label">Auto-Dispatched (&ge; 0.70)</span>
+                <span class="stat-value">98.2%</span>
+                <span class="stat-note">108 / 110 auto-routed predictions correct.</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Held for Review (&lt; 0.70)</span>
+                <span class="stat-value">82.0%</span>
+                <span class="stat-note">50 lower-certainty tickets isolated for human review.</span>
+              </div>
+            </div>
+
+            <h3>Confusion Matrix (Gemini LLM, N = 160)</h3>
+            <div class="table-scroll">
+              <table class="cm-table">
+                <caption class="visually-hidden">8 by 8 confusion matrix for Gemini triage model on 160 stratified tickets</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Actual \ Predicted</th>
+                    <th scope="col">Account<br>Access</th>
+                    <th scope="col">Bug</th>
+                    <th scope="col">Perf.</th>
+                    <th scope="col">Billing<br>Problem</th>
+                    <th scope="col">Security<br>Concern</th>
+                    <th scope="col">Feature<br>Request</th>
+                    <th scope="col">How-To<br>Question</th>
+                    <th scope="col">Other</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Account Access</th>
+                    <td class="cm-peak">20</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bug</th>
+                    <td class="cm-low">1</td>
+                    <td class="cm-peak">18</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-low">1</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Performance</th>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-peak">20</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Billing Problem</th>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-peak">20</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Security Concern</th>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-peak">20</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Feature Request</th>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-peak">20</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">How-To Question</th>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-low">1</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-peak">19</td>
+                    <td class="cm-zero">0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Other</th>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-zero">0</td>
+                    <td class="cm-mid">8</td>
+                    <td class="cm-mid">12</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              Gemini achieved 94.7%-100% F1 across the 6 core engineering &amp; billing categories; 8 of 11 total errors
+              occurred on general inquiries (<code>Other</code> &rarr; <code>How-To Question</code>), and 9 of 11 errors
+              were isolated into the <code>&lt;0.70</code> Review Queue.
+            </p>
+          </section>
+
+          <!-- What's Next -->
+          <section id="whats-next" class="glass-card case-section reveal-on-scroll">
+            <h2>What's Next</h2>
+            <ul>
+              <li><strong>Feedback-Driven Calibration:</strong> Use verified human overrides from <code>auditTrail</code> to refine confidence thresholds and prompt examples over time.</li>
+              <li><strong>Slack &amp; Issue-Tracker Webhooks:</strong> Push <code>&ge;25%</code> category surge alerts and critical incidents directly into Slack, Jira, or Linear.</li>
+            </ul>
+
+            <div class="case-actions" style="padding-top: 0.75rem;">
+              <a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <span>Open TicketLens Live</span>
+              </a>
+              <a href="https://github.com/TaraKalva/TicketTriage" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                <span>Inspect TicketTriage Repo</span>
+              </a>
+            </div>
+          </section>
+
+          <nav class="case-nav-footer" aria-label="Project navigation">
+            <a href="../index.html#projects" class="back-link">&larr; All Projects</a>
+            <a href="instagram-likes.html" class="back-link">Next: Instagram Likes Prediction &rarr;</a>
+          </nav>
+        </div>
+
+        <!-- Sticky Right Sidebar matching Berkeley format in Baby Pink Glass -->
+        <aside class="case-sidebar" aria-label="Application links and page outline">
+          <div class="glass-card case-sidebar-card">
+            <h2 class="case-sidebar-title">TicketLens</h2>
+            <ul class="case-sidebar-nav">
+              <li><a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">Operational Dashboard</a></li>
+              <li class="active-parent">
+                <a href="#top">Project Overview</a>
+                <ul class="case-sidebar-subnav">
+                  <li><a href="#problem">Problem</a></li>
+                  <li><a href="#impact">Impact</a></li>
+                  <li><a href="#dataset-solution">Dataset &amp; Solution</a></li>
+                  <li><a href="#model-design">Model Design</a></li>
+                  <li><a href="#system-architecture">Architecture</a></li>
+                  <li><a href="#evaluations">Evaluations</a></li>
+                  <li><a href="#whats-next">What's Next</a></li>
+                </ul>
+              </li>
+              <li><a href="https://ticket-lens.onrender.com/submit" target="_blank" rel="noopener noreferrer">Submit Ticket Portal</a></li>
+              <li><a href="https://ticket-lens.onrender.com/review" target="_blank" rel="noopener noreferrer">Human Review Queue</a></li>
+              <li><a href="https://ticket-lens.onrender.com/tickets" target="_blank" rel="noopener noreferrer">All Tickets (101,460)</a></li>
+            </ul>
+
+            <svg class="sidebar-emblem" viewBox="0 0 180 180" role="img" aria-label="TicketLens assistant icon">
+              <circle cx="90" cy="90" r="68" fill="#f48fb8" stroke="#6f2247" stroke-width="6" />
+              <circle cx="90" cy="90" r="48" fill="#ffeaf3" stroke="#6f2247" stroke-width="5" />
+              <circle cx="75" cy="83" r="8" fill="#6f2247" />
+              <circle cx="105" cy="83" r="8" fill="#6f2247" />
+              <circle cx="77" cy="80" r="2.5" fill="#ffffff" />
+              <circle cx="107" cy="80" r="2.5" fill="#ffffff" />
+              <path d="M75 103 Q90 115 105 103" fill="none" stroke="#6f2247" stroke-width="5" stroke-linecap="round" />
+              <circle cx="90" cy="12" r="7" fill="#f48fb8" stroke="#6f2247" stroke-width="3.5" />
+              <line x1="90" y1="18" x2="90" y2="23" stroke="#6f2247" stroke-width="3.5" />
             </svg>
-          </a>
-          <a href="https://github.com/TaraKalva/TicketTriage" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-            <span>View Source on GitHub</span>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 17 17 7M7 7h10v10"/>
-            </svg>
-          </a>
-        </div>
-
-        <dl class="case-meta-bar">
-          <div class="case-meta-item">
-            <dt>Author</dt>
-            <dd>Tara Bhuvaneswari Kalva</dd>
           </div>
-          <div class="case-meta-item">
-            <dt>Dataset Scale</dt>
-            <dd>100,000 Support Tickets</dd>
+
+          <div class="glass-card cta-box">
+            <h3>TicketLens Live App</h3>
+            <p>
+              Submit test tickets, explore the human-in-the-loop Review Queue, and inspect real-time surge alerts and
+              AI incident forecasts.
+            </p>
+            <a class="btn btn-primary" href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">
+              <span>Open TicketLens &rarr;</span>
+            </a>
           </div>
-          <div class="case-meta-item">
-            <dt>Confidence Gate</dt>
-            <dd>0.70 Threshold (HITL)</dd>
-          </div>
-          <div class="case-meta-item">
-            <dt>Core Stack</dt>
-            <dd>React, Node.js, SQLite, Gemini</dd>
-          </div>
-        </dl>
-      </article>
-
-      <!-- Problem & Motivation -->
-      <section class="glass-card case-section reveal-on-scroll">
-        <h2>Executive Summary &amp; Problem Statement</h2>
-        <p>
-          High-volume support teams face two compounding bottlenecks: manual ticket routing delays time-to-resolution, while purely automated classifiers silently misroute ambiguous incidents. At the same time, reactive dashboards rarely warn operations leads before a specific category spikes into a broader outage.
-        </p>
-        <p>
-          <strong>TicketLens</strong> solves both challenges in a unified operational workflow. Every incoming ticket is scored with structured classification, confidence calibration, and one-line reasoning. High-confidence tickets route immediately, uncertain tickets pause in a human-in-the-loop <strong>Review Queue</strong>, and background analytics continuously scan rolling 7-day windows to surface emerging operational risk.
-        </p>
-      </section>
-
-      <!-- Architecture Pipeline -->
-      <section class="glass-card case-section reveal-on-scroll">
-        <h2>System Architecture &amp; Triage Pipeline</h2>
-        <p>
-          Historical records and live submissions share a unified SQLite schema seeded automatically from 100,000 synthetic IT support tickets (`better-sqlite3`), enabling instant analytics alongside real-time AI inference.
-        </p>
-
-        <div class="architecture-flow">
-          <div class="arch-node">
-            <span class="arch-step">Step 01</span>
-            <h3>Ticket Ingestion</h3>
-            <p>Users submit ticket descriptions via the React UI; records enter the Express API pipeline.</p>
-          </div>
-          <div class="arch-node">
-            <span class="arch-step">Step 02</span>
-            <h3>AI Triage Engine</h3>
-            <p>Gemini or OpenAI classifies category, severity, team, confidence score, and reasoning - with rule-based fallback if no key is set.</p>
-          </div>
-          <div class="arch-node">
-            <span class="arch-step">Step 03</span>
-            <h3>Confidence Gate</h3>
-            <p>Predictions below <code>0.7</code> trigger <code>needsReview</code>, routing to the human Review Queue for confirmation or correction.</p>
-          </div>
-          <div class="arch-node">
-            <span class="arch-step">Step 04</span>
-            <h3>Cron Risk &amp; Forecast</h3>
-            <p>Every 15 minutes, <code>node-cron</code> flags ≥25% 7-day volume surges and generates a grounded next-ticket forecast.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Key Capabilities -->
-      <section class="glass-card case-section reveal-on-scroll">
-        <h2>Key Capabilities &amp; Technical Design</h2>
-        <ul>
-          <li><strong>Resilient Dual-Mode AI Inference:</strong> Auto-detects Google Gemini or OpenAI API keys and seamlessly falls back to a deterministic keyword-rule classifier so end-to-end triage works reliably even without external API keys.</li>
-          <li><strong>Human-in-the-Loop Governance:</strong> Rather than blindly trusting low-certainty outputs, tickets with confidence under <code>CONFIDENCE_THRESHOLD</code> (0.7) enter the Review Queue where analysts confirm or override assignments.</li>
-          <li><strong>Proactive Trend Risk Detection:</strong> Compares each category's last 7 days against the prior 7 days (with a minimum volume floor to suppress low-traffic noise), flagging <code>rising</code> categories with plain-language recommendations.</li>
-          <li><strong>Grounded Next-Ticket Forecasting:</strong> Feeds live volume trends and real recent ticket samples from the highest-signal category into the model to forecast probable incoming issues with rationale.</li>
-          <li><strong>100k-Scale Paginated Explorer:</strong> Supports server-side pagination, full-text search, and filtering across status, category, team, and review state via <code>GET /api/tickets</code>.</li>
-        </ul>
-      </section>
-
-      <!-- Taxonomy Table -->
-      <section class="glass-card case-section reveal-on-scroll">
-        <h2>Unified Ticket Taxonomy</h2>
-        <p>Historical CSV imports and newly triaged submissions normalize into eight categories, four severity tiers, and eight routing teams:</p>
-        <div style="overflow-x: auto;">
-          <table class="taxonomy-table">
-            <caption>TicketLens classification schema</caption>
-            <thead>
-              <tr>
-                <th scope="col">Dimension</th>
-                <th scope="col">Supported Labels</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Categories (8)</th>
-                <td>Account Access, Bug, Performance, Billing Problem, Security Concern, Feature Request, How-To Question, Other</td>
-              </tr>
-              <tr>
-                <th scope="row">Severity Levels (4)</th>
-                <td>Low, Medium, High, Critical</td>
-              </tr>
-              <tr>
-                <th scope="row">Routing Teams (8)</th>
-                <td>Mobile App, Identity &amp; Access, Platform/API, Billing, Data, Analytics, Notifications, Product</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Technology Stack & Bottom CTA -->
-      <section class="glass-card case-section reveal-on-scroll">
-        <h2>Technology Stack &amp; Deployment</h2>
-        <ul>
-          <li><strong>Frontend:</strong> React (Vite), Tailwind CSS, Chart.js (Dashboard, SubmitTicket, ReviewQueue, AllTickets).</li>
-          <li><strong>Backend &amp; Scheduling:</strong> Node.js, Express, SQLite via <code>better-sqlite3</code>, <code>node-cron</code> background telemetry.</li>
-          <li><strong>Hosting:</strong> Configured via Render Blueprint (<code>render.yaml</code>) with automatic database seeding on startup.</li>
-        </ul>
-
-        <div class="case-actions" style="padding-top: 0.75rem;">
-          <a href="https://ticket-lens.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <span>Open TicketLens Live</span>
-          </a>
-          <a href="https://github.com/TaraKalva/TicketTriage" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-            <span>Inspect TicketTriage Repo</span>
-          </a>
-        </div>
-      </section>
-
-      <nav class="case-nav-footer" aria-label="Project navigation">
-        <a href="../index.html#projects" class="back-link">← All Projects</a>
-        <a href="instagram-likes.html" class="back-link">Next: Instagram Likes Prediction →</a>
-      </nav>
+        </aside>
+      </div>
     </main>
   </div>
 </body>
