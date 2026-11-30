@@ -27,34 +27,34 @@
       color-scheme: light;
     }
 
-    /* Raw Light Tokens (Baby Pink Palette) */
-    --bg-light: #fdf7fa;
+    /* Raw Light Tokens (White Background + Baby Pink Accent) */
+    --bg-light: #ffffff;
     --bg-elevated-light: #ffffff;
-    --glass-light: rgba(255, 245, 250, 0.72);
-    --glass-strong-light: rgba(255, 255, 255, 0.88);
-    --text-light: #24171d;
-    --muted-light: #5c4952;
-    --border-light: rgba(214, 114, 159, 0.22);
-    --border-strong-light: rgba(196, 84, 134, 0.4);
-    --accent-light: #c2447c;
+    --glass-light: rgba(255, 255, 255, 0.78);
+    --glass-strong-light: rgba(255, 255, 255, 0.92);
+    --text-light: #1d1d1f;
+    --muted-light: #515154;
+    --border-light: rgba(29, 29, 31, 0.12);
+    --border-strong-light: rgba(29, 29, 31, 0.24);
+    --accent-light: #c84b82;
     --accent-2-light: #f49ac1;
     --accent-3-light: #e272a5;
     --accent-ink-light: #ffffff;
     --orb-1-light: #ffb7d5;
     --orb-2-light: #ffd1e6;
     --orb-3-light: #f7a6ca;
-    --shadow-soft-light: 0 20px 50px rgba(186, 86, 132, 0.12);
-    --shadow-card-light: 0 10px 30px rgba(186, 86, 132, 0.08);
+    --shadow-soft-light: 0 20px 50px rgba(0, 0, 0, 0.07);
+    --shadow-card-light: 0 10px 30px rgba(0, 0, 0, 0.05);
 
-    /* Raw Dark Tokens (Baby Pink Palette) */
-    --bg-dark: #0d080b;
-    --bg-elevated-dark: #181015;
-    --glass-dark: rgba(31, 19, 26, 0.66);
-    --glass-strong-dark: rgba(40, 24, 34, 0.86);
-    --text-dark: #fdf3f7;
-    --muted-dark: #c9b2be;
-    --border-dark: rgba(255, 182, 213, 0.2);
-    --border-strong-dark: rgba(255, 182, 213, 0.38);
+    /* Raw Dark Tokens (Black Background + Baby Pink Accent) */
+    --bg-dark: #000000;
+    --bg-elevated-dark: #0e0e11;
+    --glass-dark: rgba(18, 18, 22, 0.76);
+    --glass-strong-dark: rgba(24, 24, 29, 0.9);
+    --text-dark: #f5f5f7;
+    --muted-dark: #a1a1a6;
+    --border-dark: rgba(255, 255, 255, 0.14);
+    --border-strong-dark: rgba(255, 255, 255, 0.28);
     --accent-dark: #ff9ec7;
     --accent-2-dark: #ffc2dc;
     --accent-3-dark: #f47fb3;
@@ -62,8 +62,8 @@
     --orb-1-dark: #ff9ec7;
     --orb-2-dark: #ffc2dc;
     --orb-3-dark: #f47fb3;
-    --shadow-soft-dark: 0 24px 60px rgba(0, 0, 0, 0.55);
-    --shadow-card-dark: 0 12px 32px rgba(0, 0, 0, 0.38);
+    --shadow-soft-dark: 0 24px 60px rgba(0, 0, 0, 0.65);
+    --shadow-card-dark: 0 12px 32px rgba(0, 0, 0, 0.45);
 
     /* Resolved Semantic Tokens (Fallback: Light) */
     --bg: var(--bg-light);
@@ -236,8 +236,8 @@
   .ambient-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(85px);
-    opacity: 0.34;
+    filter: blur(95px);
+    opacity: 0.14;
     will-change: transform;
   }
 
@@ -889,11 +889,8 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    background: linear-gradient(
-      135deg,
-      color-mix(in oklab, var(--accent) 9%, var(--glass-strong)),
-      color-mix(in oklab, var(--accent-2) 8%, var(--glass))
-    );
+    background: var(--glass-strong);
+    border-color: color-mix(in oklab, var(--accent) 24%, var(--border));
   }
 
   .project-meta-row {
@@ -1495,8 +1492,8 @@
     overflow: hidden;
     background: linear-gradient(
       130deg,
-      color-mix(in oklab, var(--orb-1) 24%, var(--glass-strong)),
-      color-mix(in oklab, var(--orb-2) 18%, var(--glass))
+      color-mix(in oklab, var(--accent) 7%, var(--glass-strong)),
+      var(--glass)
     );
   }
 
@@ -1565,8 +1562,24 @@
   }
 
   .case-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.65rem;
     font-size: 0.95rem;
     color: var(--muted);
+  }
+
+  .case-meta-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+  }
+
+  .case-meta-sep {
+    color: var(--muted);
+    user-select: none;
   }
 
   .case-meta-line a {

@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=4">
-  <script src="../app.js?v=4" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script src="../app.js?v=5" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
@@ -36,31 +36,21 @@
         <span>Back to Projects</span>
       </a>
 
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
-        <div class="case-utility-links">
-          <a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">Operational Dashboard</a>
-          <a href="https://ticket-lens.onrender.com/submit" target="_blank" rel="noopener noreferrer">Submit Ticket</a>
-          <a href="https://ticket-lens.onrender.com/review" target="_blank" rel="noopener noreferrer">Review Queue</a>
-          <a href="https://ticket-lens.onrender.com/tickets" target="_blank" rel="noopener noreferrer">All Tickets</a>
-          <a href="https://github.com/TaraKalva/TicketTriage" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-
-        <button type="button" class="icon-square-btn theme-toggle" data-theme-toggle>
-          <span class="theme-state theme-state--to-dark">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-            </svg>
-            <span class="visually-hidden">Switch to dark theme</span>
-          </span>
-          <span class="theme-state theme-state--to-light">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-            <span class="visually-hidden">Switch to light theme</span>
-          </span>
-        </button>
-      </div>
+      <button type="button" class="icon-square-btn theme-toggle" data-theme-toggle>
+        <span class="theme-state theme-state--to-dark">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+          <span class="visually-hidden">Switch to dark theme</span>
+        </span>
+        <span class="theme-state theme-state--to-light">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="visually-hidden">Switch to light theme</span>
+        </span>
+      </button>
     </header>
 
     <!-- Section Navigation Bar -->
@@ -117,14 +107,11 @@
             </div>
 
             <p class="case-meta-line">
-              <strong>Author:</strong>
-              <a href="https://github.com/TaraKalva" target="_blank" rel="noopener noreferrer">Tara Kalva</a>
-              &nbsp;&bull;&nbsp;
-              <strong>Live App:</strong>
-              <a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">ticket-lens.onrender.com</a>
-              &nbsp;&bull;&nbsp;
-              <strong>Source:</strong>
-              <a href="https://github.com/TaraKalva/TicketTriage" target="_blank" rel="noopener noreferrer">github.com/TaraKalva/TicketTriage</a>
+              <span class="case-meta-pair"><strong>Author:</strong> <a href="https://github.com/TaraKalva" target="_blank" rel="noopener noreferrer">Tara Kalva</a></span>
+              <span class="case-meta-sep" aria-hidden="true">&bull;</span>
+              <span class="case-meta-pair"><strong>Live App:</strong> <a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">ticket-lens.onrender.com</a></span>
+              <span class="case-meta-sep" aria-hidden="true">&bull;</span>
+              <span class="case-meta-pair"><strong>Source:</strong> <a href="https://github.com/TaraKalva/TicketTriage" target="_blank" rel="noopener noreferrer">github.com/TaraKalva/TicketTriage</a></span>
             </p>
 
             <div class="case-actions">
@@ -501,7 +488,6 @@
           <div class="glass-card case-sidebar-card">
             <h2 class="case-sidebar-title">TicketLens</h2>
             <ul class="case-sidebar-nav">
-              <li><a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">Operational Dashboard</a></li>
               <li class="active-parent">
                 <a href="#top">Project Overview</a>
                 <ul class="case-sidebar-subnav">
@@ -514,6 +500,7 @@
                   <li><a href="#whats-next">What's Next</a></li>
                 </ul>
               </li>
+              <li><a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">Operational Dashboard</a></li>
               <li><a href="https://ticket-lens.onrender.com/submit" target="_blank" rel="noopener noreferrer">Submit Ticket Portal</a></li>
               <li><a href="https://ticket-lens.onrender.com/review" target="_blank" rel="noopener noreferrer">Human Review Queue</a></li>
               <li><a href="https://ticket-lens.onrender.com/tickets" target="_blank" rel="noopener noreferrer">All Tickets (101,460)</a></li>
