@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../app.js" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=4">
+  <script src="../app.js?v=4" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
@@ -36,21 +36,31 @@
         <span>Back to Projects</span>
       </a>
 
-      <button type="button" class="icon-square-btn theme-toggle" data-theme-toggle>
-        <span class="theme-state theme-state--to-dark">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-          </svg>
-          <span class="visually-hidden">Switch to dark theme</span>
-        </span>
-        <span class="theme-state theme-state--to-light">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <span class="visually-hidden">Switch to light theme</span>
-        </span>
-      </button>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
+        <div class="case-utility-links">
+          <a href="https://ticket-lens.onrender.com/" target="_blank" rel="noopener noreferrer">Operational Dashboard</a>
+          <a href="https://ticket-lens.onrender.com/submit" target="_blank" rel="noopener noreferrer">Submit Ticket</a>
+          <a href="https://ticket-lens.onrender.com/review" target="_blank" rel="noopener noreferrer">Review Queue</a>
+          <a href="https://ticket-lens.onrender.com/tickets" target="_blank" rel="noopener noreferrer">All Tickets</a>
+          <a href="https://github.com/TaraKalva/TicketTriage" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+
+        <button type="button" class="icon-square-btn theme-toggle" data-theme-toggle>
+          <span class="theme-state theme-state--to-dark">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+            </svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-state theme-state--to-light">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
     </header>
 
     <!-- Section Navigation Bar -->
@@ -68,7 +78,7 @@
     <main id="main-content" tabindex="-1">
       <!-- Baby Pink Glass Banner matching reference layout -->
       <section class="glass-card tl-banner" aria-label="TicketLens banner">
-        <svg class="tl-banner-motif" viewBox="0 0 960 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg class="tl-banner-motif" width="960" height="280" viewBox="0 0 960 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <rect x="60" y="30" width="90" height="60" rx="12" fill="none" stroke="currentColor" stroke-width="5" />
           <circle cx="430" cy="52" r="42" fill="none" stroke="currentColor" stroke-width="5" />
           <path d="M430 28v48M406 52h48" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
@@ -80,7 +90,7 @@
           <p class="tl-banner-tagline">Confidence-gated AI ticket triage &amp; incident surveillance</p>
         </div>
 
-        <svg class="tl-mascot" viewBox="0 0 220 220" role="img" aria-label="TicketLens AI Lens Emblem">
+        <svg class="tl-mascot" width="165" height="165" viewBox="0 0 220 220" role="img" aria-label="TicketLens AI Lens Emblem">
           <circle cx="110" cy="110" r="88" fill="#f48fb8" stroke="#6f2247" stroke-width="7" />
           <circle cx="110" cy="110" r="64" fill="#ffeaf3" stroke="#6f2247" stroke-width="6" />
           <circle cx="90" cy="100" r="10" fill="#6f2247" />
@@ -509,7 +519,7 @@
               <li><a href="https://ticket-lens.onrender.com/tickets" target="_blank" rel="noopener noreferrer">All Tickets (101,460)</a></li>
             </ul>
 
-            <svg class="sidebar-emblem" viewBox="0 0 180 180" role="img" aria-label="TicketLens assistant icon">
+            <svg class="sidebar-emblem" width="132" height="132" viewBox="0 0 180 180" role="img" aria-label="TicketLens assistant icon">
               <circle cx="90" cy="90" r="68" fill="#f48fb8" stroke="#6f2247" stroke-width="6" />
               <circle cx="90" cy="90" r="48" fill="#ffeaf3" stroke="#6f2247" stroke-width="5" />
               <circle cx="75" cy="83" r="8" fill="#6f2247" />
